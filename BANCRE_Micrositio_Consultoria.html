@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BANCRE S.A. — Consultoría de Transformación Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* ═══════════════════════════════════════════════
+     TOKENS
+  ═══════════════════════════════════════════════ */
+  :root {
+    --navy:      #0A1628;
+    --navy-mid:  #112040;
+    --blue:      #1A3F7A;
+    --blue-mid:  #1F5C99;
+    --sky:       #2E8BC0;
+    --gold:      #C9952A;
+    --gold-lt:   #F0C55A;
+    --cream:     #F7F3EC;
+    --warm-gray: #E8E2D8;
+    --text:      #1C1C2E;
+    --muted:     #64748B;
+    --danger:    #C0392B;
+    --success:   #1D6A39;
+    --warn:      #8B6914;
+    --card-bg:   #FFFFFF;
+    --border:    rgba(26,63,122,0.12);
+    --shadow:    0 4px 32px rgba(10,22,40,0.10);
+    --shadow-lg: 0 12px 48px rgba(10,22,40,0.18);
+  }
+
+  /* ═══════════════════════════════════════════════
+     RESET & BASE
+  ═══════════════════════════════════════════════ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--gold-lt); color: var(--navy); }
+
+  /* ═══════════════════════════════════════════════
+     NAVBAR
+  ═══════════════════════════════════════════════ */
+  #navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(10,22,40,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,149,42,0.25);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 64px;
+    transition: box-shadow .3s;
+  }
+  #navbar.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.4); }
+
+  .nav-brand {
+    display: flex; align-items: center; gap: .75rem; text-decoration: none;
+  }
+  .nav-logo {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem; font-weight: 400; color: var(--navy);
+    flex-shrink: 0;
+  }
+  .nav-brand-text { line-height: 1; }
+  .nav-brand-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem; color: #fff; letter-spacing: .02em;
+  }
+  .nav-brand-sub { font-size: .65rem; color: var(--gold-lt); letter-spacing: .12em; text-transform: uppercase; }
+
+  .nav-links { display: flex; align-items: center; gap: .25rem; }
+  .nav-item { position: relative; }
+  .nav-link {
+    display: flex; align-items: center; gap: .3rem;
+    padding: .5rem .85rem; border-radius: 6px;
+    font-size: .82rem; font-weight: 500; color: rgba(255,255,255,.78);
+    text-decoration: none; white-space: nowrap;
+    transition: color .2s, background .2s;
+  }
+  .nav-link:hover, .nav-link.active { color: var(--gold-lt); background: rgba(255,255,255,.06); }
+  .nav-link .arrow { font-size: .6rem; opacity: .6; transition: transform .2s; }
+  .nav-item:hover .arrow { transform: rotate(180deg); }
+
+  /* Dropdown */
+  .dropdown {
+    position: absolute; top: calc(100% + 8px); left: 0;
+    background: var(--navy-mid);
+    border: 1px solid rgba(201,149,42,.2);
+    border-radius: 10px; padding: .5rem 0;
+    min-width: 220px;
+    box-shadow: 0 16px 48px rgba(0,0,0,.4);
+    opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: opacity .2s, transform .2s, visibility .2s;
+    z-index: 100;
+  }
+  .nav-item:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+  .dropdown a {
+    display: block; padding: .55rem 1.2rem;
+    font-size: .8rem; color: rgba(255,255,255,.75);
+    text-decoration: none; transition: color .15s, background .15s;
+  }
+  .dropdown a:hover { color: var(--gold-lt); background: rgba(255,255,255,.05); }
+  .dropdown-divider { height: 1px; background: rgba(255,255,255,.08); margin: .4rem 0; }
+
+  .nav-cta {
+    padding: .45rem 1.1rem;
+    background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+    color: var(--navy) !important; font-weight: 600 !important;
+    border-radius: 6px; font-size: .8rem !important;
+    transition: opacity .2s, transform .15s !important;
+  }
+  .nav-cta:hover { opacity: .9; transform: translateY(-1px); background: rgba(255,255,255,.06) !important; color: var(--gold-lt) !important; }
+
+  /* ═══════════════════════════════════════════════
+     HERO
+  ═══════════════════════════════════════════════ */
+  #hero {
+    min-height: 100vh;
+    background: var(--navy);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center;
+    padding-top: 64px;
+  }
+
+  /* Animated money/finance background */
+  .hero-bg {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(46,139,192,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(46,139,192,.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .hero-radial {
+    position: absolute; top: -20%; right: -10%;
+    width: 70vw; height: 70vw; max-width: 900px; max-height: 900px;
+    background: radial-gradient(circle, rgba(46,139,192,.15) 0%, transparent 65%);
+  }
+  .hero-radial-2 {
+    position: absolute; bottom: -15%; left: -5%;
+    width: 50vw; height: 50vw; max-width: 700px; max-height: 700px;
+    background: radial-gradient(circle, rgba(201,149,42,.10) 0%, transparent 65%);
+  }
+
+  /* Floating financial symbols */
+  .float-symbols { position: absolute; inset: 0; }
+  .fsym {
+    position: absolute;
+    font-family: 'Space Mono', monospace;
+    color: rgba(255,255,255,.04);
+    font-size: clamp(2rem, 6vw, 5rem);
+    font-weight: 700;
+    user-select: none;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(var(--r)); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(-120px) rotate(var(--r)); opacity: 0; }
+  }
+
+  /* Ticker tape */
+  .ticker {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(201,149,42,.12);
+    border-top: 1px solid rgba(201,149,42,.25);
+    overflow: hidden; height: 36px;
+    display: flex; align-items: center;
+  }
+  .ticker-inner {
+    display: flex; gap: 4rem; white-space: nowrap;
+    animation: ticker 28s linear infinite;
+  }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .ticker-item {
+    font-family: 'Space Mono', monospace;
+    font-size: .72rem; color: var(--gold-lt);
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .ticker-item span { opacity: .55; }
+  .ticker-up { color: #4ADE80; }
+  .ticker-down { color: #F87171; }
+
+  /* Hero content */
+  .hero-content {
+    position: relative; z-index: 1;
+    max-width: 1200px; margin: 0 auto; padding: 4rem 2.5rem 6rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .hero-left {}
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(201,149,42,.15);
+    border: 1px solid rgba(201,149,42,.3);
+    border-radius: 100px; padding: .35rem .9rem;
+    font-size: .72rem; font-weight: 600; color: var(--gold-lt);
+    letter-spacing: .1em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-tag::before { content: '●'; font-size: .5rem; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+    line-height: 1.1; color: #fff;
+    margin-bottom: 1.25rem;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-lt); }
+  .hero-desc {
+    font-size: 1.05rem; color: rgba(255,255,255,.65);
+    line-height: 1.75; max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    padding: .8rem 1.8rem; border-radius: 8px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+    color: var(--navy); font-weight: 700; font-size: .9rem;
+    text-decoration: none; transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(201,149,42,.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,149,42,.5); }
+  .btn-secondary {
+    padding: .8rem 1.8rem; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,.25); color: rgba(255,255,255,.85);
+    font-size: .9rem; text-decoration: none;
+    transition: border-color .2s, background .2s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); background: rgba(201,149,42,.08); }
+
+  /* Hero right — KPI cards */
+  .hero-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .kpi-card {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 12px; padding: 1.25rem;
+    position: relative; overflow: hidden;
+    transition: transform .2s, border-color .2s;
+  }
+  .kpi-card:hover { transform: translateY(-3px); border-color: rgba(201,149,42,.35); }
+  .kpi-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--sky));
+  }
+  .kpi-label { font-size: .7rem; color: rgba(255,255,255,.45); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .4rem; }
+  .kpi-value { font-family: 'Space Mono', monospace; font-size: 1.75rem; color: var(--gold-lt); font-weight: 700; line-height: 1; }
+  .kpi-value.danger { color: #F87171; }
+  .kpi-value.success { color: #4ADE80; }
+  .kpi-sub { font-size: .72rem; color: rgba(255,255,255,.45); margin-top: .3rem; }
+
+  /* ═══════════════════════════════════════════════
+     SECTION SHARED
+  ═══════════════════════════════════════════════ */
+  section { padding: 5rem 2.5rem; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: .75rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+    color: var(--navy); line-height: 1.15; margin-bottom: 1rem;
+  }
+  .section-title.light { color: #fff; }
+  .section-lead { font-size: 1.05rem; color: var(--muted); max-width: 640px; line-height: 1.7; margin-bottom: 3rem; }
+  .section-lead.light { color: rgba(255,255,255,.65); }
+
+  /* Divider */
+  .gold-line { width: 48px; height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold-lt)); border-radius: 2px; margin-bottom: 1.5rem; }
+
+  /* ═══════════════════════════════════════════════
+     SECTION I — PERFIL
+  ═══════════════════════════════════════════════ */
+  #perfil { background: var(--cream); }
+
+  .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2.5rem; }
+  .info-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 2rem;
+    box-shadow: var(--shadow);
+  }
+  .info-card h3 {
+    font-family: 'DM Serif Display', serif; font-size: 1.2rem;
+    color: var(--blue); margin-bottom: 1.25rem;
+    padding-bottom: .75rem; border-bottom: 1px solid var(--warm-gray);
+    display: flex; align-items: center; gap: .6rem;
+  }
+  .info-row { display: flex; justify-content: space-between; align-items: flex-start; padding: .6rem 0; border-bottom: 1px solid var(--warm-gray); font-size: .87rem; gap: 1rem; }
+  .info-row:last-child { border: none; }
+  .info-label { color: var(--muted); font-weight: 500; flex-shrink: 0; }
+  .info-value { color: var(--text); text-align: right; font-weight: 500; }
+
+  /* Crisis box */
+  .crisis-box {
+    background: linear-gradient(135deg, #FFF5F5, #FEF2F2);
+    border: 2px solid rgba(192,57,43,.2);
+    border-left: 4px solid var(--danger);
+    border-radius: 12px; padding: 2rem;
+    margin-bottom: 2rem;
+  }
+  .crisis-box h3 { font-family: 'DM Serif Display', serif; color: var(--danger); font-size: 1.2rem; margin-bottom: 1rem; }
+
+  /* KPI impact grid */
+  .impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin: 2rem 0; }
+  .impact-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem; text-align: center;
+    box-shadow: var(--shadow); position: relative; overflow: hidden;
+  }
+  .impact-card.bad::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--danger);
+  }
+  .impact-card.good::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--success);
+  }
+  .impact-val { font-family: 'Space Mono', monospace; font-size: 2rem; font-weight: 700; line-height: 1; margin-bottom: .5rem; }
+  .impact-val.red { color: var(--danger); }
+  .impact-val.green { color: var(--success); }
+  .impact-label { font-size: .78rem; color: var(--muted); }
+
+  /* Objetivos table */
+  .obj-table { width: 100%; border-collapse: collapse; font-size: .87rem; margin-top: 1.5rem; }
+  .obj-table th { background: var(--navy); color: #fff; padding: .85rem 1rem; text-align: left; font-weight: 600; font-size: .78rem; letter-spacing: .05em; }
+  .obj-table th:first-child { border-radius: 8px 0 0 0; }
+  .obj-table th:last-child  { border-radius: 0 8px 0 0; }
+  .obj-table td { padding: .85rem 1rem; border-bottom: 1px solid var(--warm-gray); vertical-align: top; }
+  .obj-table tr:nth-child(even) td { background: rgba(26,63,122,.03); }
+  .badge {
+    display: inline-flex; align-items: center;
+    padding: .25rem .7rem; border-radius: 100px;
+    font-size: .72rem; font-weight: 700; letter-spacing: .04em;
+  }
+  .badge-blue { background: rgba(30,91,153,.12); color: var(--blue-mid); }
+  .badge-gold { background: rgba(201,149,42,.15); color: var(--warn); }
+  .badge-red  { background: rgba(192,57,43,.12);  color: var(--danger); }
+  .badge-green{ background: rgba(29,106,57,.12);  color: var(--success); }
+
+  /* FODA */
+  .foda-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .foda-card { border-radius: 12px; padding: 1.75rem; }
+  .foda-card h4 { font-family: 'DM Serif Display', serif; font-size: 1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem; }
+  .foda-card ul { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+  .foda-card ul li { font-size: .85rem; padding-left: 1.2rem; position: relative; line-height: 1.5; }
+  .foda-card ul li::before { content: '▸'; position: absolute; left: 0; opacity: .6; font-size: .7rem; top: .15em; }
+  .foda-f { background: rgba(29,106,57,.07); border: 1px solid rgba(29,106,57,.2); }
+  .foda-f h4 { color: var(--success); }
+  .foda-d { background: rgba(192,57,43,.07); border: 1px solid rgba(192,57,43,.2); }
+  .foda-d h4 { color: var(--danger); }
+  .foda-o { background: rgba(26,63,122,.07); border: 1px solid rgba(26,63,122,.2); }
+  .foda-o h4 { color: var(--blue); }
+  .foda-a { background: rgba(139,105,20,.07); border: 1px solid rgba(139,105,20,.2); }
+  .foda-a h4 { color: var(--warn); }
+
+  /* ═══════════════════════════════════════════════
+     SECTION II — DIAGNÓSTICO
+  ═══════════════════════════════════════════════ */
+  #diagnostico { background: var(--navy); }
+
+  /* DigComp overview */
+  .digcomp-areas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin: 2rem 0 3rem; }
+  .area-card {
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 12px; padding: 1.25rem; text-align: center;
+    transition: transform .2s, border-color .2s;
+  }
+  .area-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+  .area-icon { font-size: 1.8rem; margin-bottom: .6rem; }
+  .area-name { font-size: .75rem; color: rgba(255,255,255,.7); font-weight: 500; margin-bottom: .5rem; }
+  .area-avg { font-family: 'Space Mono', monospace; font-size: 1.5rem; font-weight: 700; }
+  .area-avg.crit { color: #F87171; }
+  .area-avg.warn2 { color: #FCD34D; }
+  .area-bar { height: 4px; background: rgba(255,255,255,.1); border-radius: 2px; margin-top: .6rem; overflow: hidden; }
+  .area-bar-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--sky), var(--gold)); transition: width 1.5s ease; }
+
+  /* Radar chart container */
+  .radar-container {
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 20px; padding: 2.5rem; margin: 2rem 0;
+    display: flex; gap: 3rem; align-items: center;
+  }
+  .radar-svg-wrap { flex: 1; min-width: 0; max-width: 520px; }
+  .radar-svg-wrap svg { width: 100%; height: auto; }
+  .radar-legend { width: 280px; flex-shrink: 0; }
+  .radar-legend h4 { font-family: 'DM Serif Display', serif; color: #fff; font-size: 1.1rem; margin-bottom: 1.25rem; }
+  .legend-row { display: flex; align-items: center; gap: .75rem; margin-bottom: .75rem; font-size: .85rem; color: rgba(255,255,255,.75); }
+  .legend-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .legend-dot.actual { background: #E8621A; }
+  .legend-dot.req { background: #1F5C99; border: 2px dashed #2E8BC0; }
+  .gap-item { background: rgba(255,255,255,.06); border-radius: 8px; padding: .75rem; margin-bottom: .6rem; }
+  .gap-label { font-size: .75rem; color: rgba(255,255,255,.5); margin-bottom: .3rem; }
+  .gap-bar-wrap { display: flex; align-items: center; gap: .6rem; }
+  .gap-bar-bg { flex: 1; height: 6px; background: rgba(255,255,255,.1); border-radius: 3px; overflow: hidden; }
+  .gap-bar-fill { height: 100%; border-radius: 3px; }
+  .gap-num { font-family: 'Space Mono', monospace; font-size: .75rem; color: #F87171; width: 32px; text-align: right; }
+
+  /* Collaborators grid */
+  .collab-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 2rem; }
+  .collab-card {
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 14px; padding: 1.5rem;
+    transition: transform .2s, border-color .2s;
+    position: relative; overflow: hidden;
+  }
+  .collab-card:hover { transform: translateY(-3px); border-color: rgba(201,149,42,.4); }
+  .collab-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem; }
+  .collab-avatar {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--blue), var(--sky));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif; font-size: 1.1rem; color: #fff;
+    flex-shrink: 0;
+  }
+  .collab-info { flex: 1; padding-left: .9rem; }
+  .collab-name { font-weight: 700; color: #fff; font-size: .95rem; }
+  .collab-role { font-size: .75rem; color: rgba(255,255,255,.5); margin-top: .2rem; }
+  .collab-dept { font-size: .7rem; color: var(--gold-lt); margin-top: .15rem; font-weight: 600; }
+  .score-pill {
+    padding: .3rem .7rem; border-radius: 100px;
+    font-family: 'Space Mono', monospace; font-size: .85rem; font-weight: 700;
+  }
+  .score-crit { background: rgba(192,57,43,.2); color: #F87171; }
+  .score-med  { background: rgba(139,105,20,.2); color: #FCD34D; }
+  .score-good { background: rgba(29,106,57,.2);  color: #4ADE80; }
+  .mini-bars { display: flex; flex-direction: column; gap: .45rem; }
+  .mini-bar-row { display: flex; align-items: center; gap: .5rem; font-size: .7rem; color: rgba(255,255,255,.5); }
+  .mini-bar-label { width: 28px; flex-shrink: 0; text-align: right; }
+  .mini-bar-track { flex: 1; height: 5px; background: rgba(255,255,255,.08); border-radius: 3px; overflow: hidden; position: relative; }
+  .mini-bar-actual { height: 100%; background: #E8621A; border-radius: 3px; }
+  .mini-bar-req { position: absolute; top: 0; height: 100%; background: transparent; border-right: 2px solid #2E8BC0; border-radius: 0; }
+  .mini-score { width: 20px; text-align: right; }
+
+  /* ═══════════════════════════════════════════════
+     SECTION III — PLAN
+  ═══════════════════════════════════════════════ */
+  #plan { background: #f4f0e8; }
+
+  /* Objections */
+  .objection-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 2rem 0; }
+  .obj-card { border-radius: 16px; padding: 2rem; border: 1px solid; }
+  .obj-card.cost { background: rgba(192,57,43,.05); border-color: rgba(192,57,43,.2); }
+  .obj-card.time { background: rgba(26,63,122,.05); border-color: rgba(26,63,122,.2); }
+  .obj-card.resist { background: rgba(29,106,57,.05); border-color: rgba(29,106,57,.2); }
+  .obj-icon { font-size: 2rem; margin-bottom: .75rem; }
+  .obj-title { font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin-bottom: .75rem; }
+  .obj-card.cost .obj-title { color: var(--danger); }
+  .obj-card.time .obj-title { color: var(--blue); }
+  .obj-card.resist .obj-title { color: var(--success); }
+  .obj-quote { font-size: .82rem; color: var(--muted); font-style: italic; line-height: 1.6; margin-bottom: 1rem; padding: .75rem; background: rgba(0,0,0,.04); border-radius: 8px; border-left: 3px solid; }
+  .obj-card.cost .obj-quote { border-color: var(--danger); }
+  .obj-card.time .obj-quote { border-color: var(--blue); }
+  .obj-card.resist .obj-quote { border-color: var(--success); }
+  .obj-answer { font-size: .83rem; color: var(--text); line-height: 1.6; }
+
+  /* ROI card */
+  .roi-banner {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    border-radius: 16px; padding: 2.5rem;
+    display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 1.5rem; align-items: center;
+    color: #fff; margin: 2.5rem 0;
+  }
+  .roi-item { text-align: center; }
+  .roi-val { font-family: 'Space Mono', monospace; font-size: 2rem; font-weight: 700; color: var(--gold-lt); }
+  .roi-lbl { font-size: .75rem; color: rgba(255,255,255,.55); margin-top: .3rem; }
+  .roi-arrow { font-size: 2rem; color: var(--gold); opacity: .5; }
+
+  /* Learning paths */
+  .profiles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 2rem 0; }
+  .profile-track {
+    border-radius: 14px; padding: 1.75rem;
+    border: 2px solid; position: relative;
+  }
+  .profile-track.a { background: rgba(192,57,43,.04); border-color: rgba(192,57,43,.25); }
+  .profile-track.b { background: rgba(139,105,20,.04); border-color: rgba(139,105,20,.25); }
+  .profile-track.c { background: rgba(29,106,57,.04); border-color: rgba(29,106,57,.25); }
+  .profile-badge {
+    position: absolute; top: -12px; left: 1.5rem;
+    font-family: 'Space Mono', monospace; font-size: .7rem; font-weight: 700;
+    padding: .25rem .75rem; border-radius: 100px; letter-spacing: .08em;
+  }
+  .profile-track.a .profile-badge { background: var(--danger); color: #fff; }
+  .profile-track.b .profile-badge { background: var(--warn); color: #fff; }
+  .profile-track.c .profile-badge { background: var(--success); color: #fff; }
+  .profile-who { font-size: .78rem; color: var(--muted); margin: .5rem 0 1rem; }
+  .course-list { display: flex; flex-direction: column; gap: .65rem; }
+  .course-item { display: flex; align-items: flex-start; gap: .6rem; }
+  .course-num { font-family: 'Space Mono', monospace; font-size: .7rem; color: var(--muted); flex-shrink: 0; margin-top: .1rem; }
+  .course-body { font-size: .82rem; }
+  .course-name { color: var(--text); font-weight: 500; line-height: 1.3; }
+  .course-platform { font-size: .72rem; color: var(--muted); margin-top: .1rem; display: flex; align-items: center; gap: .4rem; }
+  .platform-free { background: rgba(29,106,57,.12); color: var(--success); padding: .1rem .45rem; border-radius: 4px; font-size: .65rem; font-weight: 700; }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 2rem; margin-top: 2rem; }
+  .timeline::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--gold), var(--blue)); }
+  .tl-item { position: relative; margin-bottom: 2rem; }
+  .tl-dot { position: absolute; left: -2rem; top: .2rem; width: 16px; height: 16px; border-radius: 50%; border: 2px solid; background: var(--cream); flex-shrink: 0; }
+  .tl-dot.q1 { border-color: #F87171; background: rgba(248,113,113,.15); }
+  .tl-dot.q2 { border-color: #FCD34D; background: rgba(252,211,77,.15); }
+  .tl-dot.q3 { border-color: var(--sky); background: rgba(46,139,192,.15); }
+  .tl-dot.q4 { border-color: #4ADE80; background: rgba(74,222,128,.15); }
+  .tl-quarter { font-family: 'Space Mono', monospace; font-size: .75rem; font-weight: 700; margin-bottom: .4rem; }
+  .tl-quarter.q1 { color: #E53E3E; }
+  .tl-quarter.q2 { color: var(--warn); }
+  .tl-quarter.q3 { color: var(--sky); }
+  .tl-quarter.q4 { color: var(--success); }
+  .tl-title { font-weight: 700; color: var(--text); margin-bottom: .3rem; font-size: .95rem; }
+  .tl-body { font-size: .83rem; color: var(--muted); line-height: 1.6; }
+  .tl-kpi { display: inline-flex; align-items: center; gap: .35rem; margin-top: .5rem; font-size: .75rem; background: rgba(26,63,122,.08); color: var(--blue-mid); padding: .25rem .65rem; border-radius: 6px; font-weight: 600; }
+
+  /* ═══════════════════════════════════════════════
+     SECTION IV — POLÍTICAS
+  ═══════════════════════════════════════════════ */
+  #politicas { background: var(--cream); }
+  .policies-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 2rem; }
+  .policy-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.5rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+    box-shadow: var(--shadow);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .policy-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .policy-num {
+    width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Mono', monospace; font-size: .8rem; font-weight: 700; color: var(--gold-lt);
+  }
+  .policy-content h4 { font-weight: 700; font-size: .9rem; color: var(--navy); margin-bottom: .4rem; }
+  .policy-content p { font-size: .81rem; color: var(--muted); line-height: 1.6; }
+
+  /* ADKAR */
+  .adkar-row { display: flex; gap: 1rem; margin-top: 2rem; align-items: stretch; }
+  .adkar-step {
+    flex: 1; border-radius: 14px; padding: 1.5rem; text-align: center;
+    border: 1px solid var(--border); background: var(--card-bg);
+    box-shadow: var(--shadow); position: relative; overflow: hidden;
+    transition: transform .2s;
+  }
+  .adkar-step:hover { transform: translateY(-3px); }
+  .adkar-letter {
+    font-family: 'DM Serif Display', serif; font-size: 3rem;
+    background: linear-gradient(135deg, var(--gold), var(--sky));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1; margin-bottom: .5rem;
+  }
+  .adkar-name { font-weight: 700; font-size: .85rem; color: var(--navy); margin-bottom: .6rem; }
+  .adkar-desc { font-size: .78rem; color: var(--muted); line-height: 1.5; }
+
+  /* ═══════════════════════════════════════════════
+     SECTION V — CONCLUSIONES
+  ═══════════════════════════════════════════════ */
+  #conclusiones { background: var(--navy); }
+  .conclusions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+  .conclusion-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .conc-num {
+    font-family: 'Space Mono', monospace; font-size: 1.5rem; font-weight: 700;
+    color: rgba(201,149,42,.3); flex-shrink: 0; line-height: 1; margin-top: .1rem;
+  }
+  .conc-body h4 { font-weight: 700; color: #fff; font-size: .95rem; margin-bottom: .4rem; }
+  .conc-body p { font-size: .83rem; color: rgba(255,255,255,.55); line-height: 1.6; }
+
+  /* Roadmap */
+  .roadmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 2.5rem 0; position: relative; }
+  .roadmap::before {
+    content: ''; position: absolute; top: 28px; left: calc(12.5%); right: calc(12.5%); height: 2px;
+    background: linear-gradient(90deg, var(--danger), var(--warn), var(--sky), var(--success));
+  }
+  .rm-step { text-align: center; padding: 0 .75rem; position: relative; }
+  .rm-dot {
+    width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Mono', monospace; font-size: .9rem; font-weight: 700; color: var(--navy);
+    position: relative; z-index: 1;
+  }
+  .rm-step:nth-child(1) .rm-dot { background: linear-gradient(135deg, #F87171, #EF4444); }
+  .rm-step:nth-child(2) .rm-dot { background: linear-gradient(135deg, #FCD34D, #F59E0B); }
+  .rm-step:nth-child(3) .rm-dot { background: linear-gradient(135deg, var(--sky), #0EA5E9); }
+  .rm-step:nth-child(4) .rm-dot { background: linear-gradient(135deg, #4ADE80, #22C55E); }
+  .rm-quarter { font-family: 'Space Mono', monospace; font-size: .75rem; font-weight: 700; color: rgba(255,255,255,.5); margin-bottom: .4rem; }
+  .rm-title { font-weight: 700; color: #fff; font-size: .85rem; margin-bottom: .4rem; }
+  .rm-kpi { font-size: .72rem; color: var(--gold-lt); }
+
+  /* Risk matrix */
+  .risk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+  .risk-card { border-radius: 10px; padding: 1.25rem; border: 1px solid; }
+  .risk-card.high { background: rgba(192,57,43,.1); border-color: rgba(192,57,43,.3); }
+  .risk-card.med  { background: rgba(139,105,20,.08); border-color: rgba(139,105,20,.25); }
+  .risk-card.low  { background: rgba(29,106,57,.06); border-color: rgba(29,106,57,.2); }
+  .risk-level { font-family: 'Space Mono', monospace; font-size: .65rem; font-weight: 700; letter-spacing: .1em; margin-bottom: .5rem; }
+  .risk-card.high .risk-level { color: #F87171; }
+  .risk-card.med  .risk-level { color: #FCD34D; }
+  .risk-card.low  .risk-level { color: #4ADE80; }
+  .risk-card h4 { font-size: .85rem; color: #fff; font-weight: 700; margin-bottom: .4rem; }
+  .risk-card p { font-size: .78rem; color: rgba(255,255,255,.5); line-height: 1.5; }
+
+  /* Final declaration */
+  .declaration {
+    background: rgba(255,255,255,.05); border: 1px solid rgba(201,149,42,.25);
+    border-radius: 16px; padding: 2.5rem; margin-top: 3rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .declaration::before {
+    content: '❝'; position: absolute; top: -1rem; left: 2rem;
+    font-size: 8rem; color: rgba(201,149,42,.06);
+    font-family: 'DM Serif Display', serif; line-height: 1;
+  }
+  .declaration p { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: rgba(255,255,255,.85); line-height: 1.7; max-width: 780px; margin: 0 auto 1.5rem; font-style: italic; position: relative; }
+  .declaration-sig { font-size: .8rem; color: var(--gold-lt); letter-spacing: .12em; text-transform: uppercase; }
+
+  /* ═══════════════════════════════════════════════
+     FOOTER
+  ═══════════════════════════════════════════════ */
+  footer {
+    background: #070f1c; border-top: 1px solid rgba(201,149,42,.15);
+    padding: 3rem 2.5rem 2rem;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+    padding-bottom: 2.5rem; border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .footer-brand { }
+  .footer-logo { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--gold-lt); margin-bottom: .5rem; }
+  .footer-desc { font-size: .82rem; color: rgba(255,255,255,.4); line-height: 1.7; max-width: 280px; }
+  .footer-col h5 { font-size: .75rem; color: rgba(255,255,255,.4); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1rem; font-weight: 600; }
+  .footer-col a { display: block; font-size: .83rem; color: rgba(255,255,255,.6); text-decoration: none; padding: .3rem 0; transition: color .2s; }
+  .footer-col a:hover { color: var(--gold-lt); }
+  .footer-bottom { max-width: 1200px; margin: 1.5rem auto 0; display: flex; justify-content: space-between; align-items: center; font-size: .75rem; color: rgba(255,255,255,.3); }
+  .footer-bottom .conf { display: flex; align-items: center; gap: .5rem; }
+  .conf-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
+  /* ═══════════════════════════════════════════════
+     RESPONSIVE
+  ═══════════════════════════════════════════════ */
+  @media (max-width: 1024px) {
+    .hero-content { grid-template-columns: 1fr; }
+    .hero-kpis { grid-template-columns: repeat(4, 1fr); }
+    .digcomp-areas { grid-template-columns: repeat(3, 1fr); }
+    .radar-container { flex-direction: column; }
+    .radar-legend { width: 100%; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    section { padding: 3.5rem 1.25rem; }
+    #navbar { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    .hero-content { padding: 2.5rem 1.25rem 5rem; }
+    .hero-kpis { grid-template-columns: 1fr 1fr; }
+    .profile-grid, .impact-grid, .objection-cards, .profiles-grid, .conclusions-grid, .roadmap { grid-template-columns: 1fr; }
+    .foda-grid, .collab-grid, .policies-grid, .risk-grid { grid-template-columns: 1fr; }
+    .roi-banner { grid-template-columns: 1fr 1fr; }
+    .adkar-row { flex-wrap: wrap; }
+    .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  /* ═══════════════════════════════════════════════
+     SCROLL ANIMATIONS
+  ═══════════════════════════════════════════════ */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════════ -->
+<nav id="navbar">
+  <a href="#hero" class="nav-brand">
+    <div class="nav-logo">B</div>
+    <div class="nav-brand-text">
+      <div class="nav-brand-name">BANCRE, S.A.</div>
+      <div class="nav-brand-sub">Consultoría · Transformación Digital</div>
+    </div>
+  </a>
+
+  <div class="nav-links">
+    <div class="nav-item">
+      <a href="#perfil" class="nav-link">Perfil <span class="arrow">▾</span></a>
+      <div class="dropdown">
+        <a href="#perfil">Ficha Institucional</a>
+        <a href="#perfil">Historia y Trayectoria</a>
+        <a href="#perfil">Estructura Organizacional</a>
+        <div class="dropdown-divider"></div>
+        <a href="#crisis">Contexto de Crisis</a>
+        <a href="#objetivos">Objetivos Estratégicos</a>
+        <a href="#foda">Análisis FODA</a>
+        <a href="#madurez">Madurez Digital</a>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="#diagnostico" class="nav-link">Diagnóstico <span class="arrow">▾</span></a>
+      <div class="dropdown">
+        <a href="#diagnostico">Marco DigComp 3.0</a>
+        <a href="#radar-general">Radar General Empresa</a>
+        <a href="#colaboradores">Perfiles de 10 Colaboradores</a>
+        <a href="#brechas">Brechas Identificadas</a>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="#plan" class="nav-link">Plan de Formación <span class="arrow">▾</span></a>
+      <div class="dropdown">
+        <a href="#plan">Manejo de Objeciones</a>
+        <a href="#rutas">Rutas de Aprendizaje</a>
+        <a href="#cronograma">Cronograma</a>
+        <a href="#negociacion">Negociación Proveedores</a>
+        <a href="#roi">Análisis de ROI</a>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="#politicas" class="nav-link">Políticas <span class="arrow">▾</span></a>
+      <div class="dropdown">
+        <a href="#politicas">Reglamento (10 Políticas)</a>
+        <a href="#adkar">Gestión del Cambio ADKAR</a>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="#conclusiones" class="nav-link">Conclusiones <span class="arrow">▾</span></a>
+      <div class="dropdown">
+        <a href="#conclusiones">Hallazgos Clave</a>
+        <a href="#roadmap">Mapa de Ruta 12 Meses</a>
+        <a href="#riesgos">Matriz de Riesgos</a>
+        <a href="#recomendaciones">Recomendaciones Finales</a>
+      </div>
+    </div>
+    <a href="#conclusiones" class="nav-link nav-cta">Descargar Informe</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-radial"></div>
+    <div class="hero-radial-2"></div>
+    <div class="float-symbols" id="floatSymbols"></div>
+  </div>
+
+  <div class="hero-content container">
+    <div class="hero-left">
+      <div class="hero-tag">Simulación de Consultoría · Maestría Transformación Digital</div>
+      <h1 class="hero-title">
+        Transformación Digital<br>
+        <em>BANCRE, S.A.</em><br>
+        Banco de Crecimiento
+      </h1>
+      <p class="hero-desc">
+        Diagnóstico de competencias digitales y plan estratégico de formación para superar la crisis operativa 
+        derivada de la implementación de la plataforma <strong style="color:rgba(255,255,255,.85)">CreditFlow Pro</strong> 
+        en la Gerencia de Operaciones.
+      </p>
+      <div class="hero-btns">
+        <a href="#perfil" class="btn-primary">Ver Diagnóstico Completo</a>
+        <a href="#plan" class="btn-secondary">Plan de Formación →</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-kpis">
+        <div class="kpi-card">
+          <div class="kpi-label">Promedio DigComp Actual</div>
+          <div class="kpi-value danger">1.68</div>
+          <div class="kpi-sub">de 5.0 requerido</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Tarjetas entregadas vs meta</div>
+          <div class="kpi-value danger">42%</div>
+          <div class="kpi-sub">1,890 de 4,500 unidades</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">ROI Plan de Formación</div>
+          <div class="kpi-value success">847%</div>
+          <div class="kpi-sub">retorno estimado año 1</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">NPS Proceso Tarjeta</div>
+          <div class="kpi-value danger">18</div>
+          <div class="kpi-sub">meta: NPS ≥ 55</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Adopción Plataforma</div>
+          <div class="kpi-value danger">41%</div>
+          <div class="kpi-sub">meta: 95% del personal</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Colaboradores Evaluados</div>
+          <div class="kpi-value">10</div>
+          <div class="kpi-sub">90% con brecha crítica</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ticker tape -->
+  <div class="ticker">
+    <div class="ticker-inner" id="ticker"></div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     SECCIÓN I — PERFIL DE LA EMPRESA
+══════════════════════════════════════════════ -->
+<section id="perfil">
+  <div class="container">
+    <div class="section-tag">Sección I</div>
+    <div class="gold-line"></div>
+    <h2 class="section-title">Perfil de la Empresa</h2>
+    <p class="section-lead">BANCRE, S.A. es un banco privado guatemalteco fundado en 2015, con 10 años de operación, 38 agencias a nivel nacional y más de 1,200 colaboradores. Regulado por la Superintendencia de Bancos (SIB) bajo el Decreto 19-2002.</p>
+
+    <div class="profile-grid reveal">
+      <div class="info-card">
+        <h3>🏦 Ficha de Identificación</h3>
+        <div class="info-row"><span class="info-label">Razón Social</span><span class="info-value">BANCRE, S.A.</span></div>
+        <div class="info-row"><span class="info-label">Sector</span><span class="info-value">Bancario – Financiero</span></div>
+        <div class="info-row"><span class="info-label">País</span><span class="info-value">Guatemala</span></div>
+        <div class="info-row"><span class="info-label">Fundación</span><span class="info-value">2015 (10 años)</span></div>
+        <div class="info-row"><span class="info-label">Colaboradores</span><span class="info-value">~1,200</span></div>
+        <div class="info-row"><span class="info-label">Agencias</span><span class="info-value">38 a nivel nacional</span></div>
+        <div class="info-row"><span class="info-label">Regulador</span><span class="info-value">SIB — Decreto 19-2002</span></div>
+        <div class="info-row"><span class="info-label">Posicionamiento</span><span class="info-value">5.º en colocación de tarjetas</span></div>
+      </div>
+      <div class="info-card">
+        <h3>🎯 Competidores y Productos</h3>
+        <div class="info-row"><span class="info-label">Competidor Principal</span><span class="info-value">Banrural · Banco Industrial</span></div>
+        <div class="info-row"><span class="info-label">Otros competidores</span><span class="info-value">G&T Continental · Bantra</span></div>
+        <div class="info-row"><span class="info-label">Tarjetas</span><span class="info-value">VISA y Mastercard</span></div>
+        <div class="info-row"><span class="info-label">Cuentahabientes activos</span><span class="info-value">180,000+</span></div>
+        <div class="info-row"><span class="info-label">Plan estratégico</span><span class="info-value">BANCRE 2027</span></div>
+        <div class="info-row"><span class="info-label">Inversión TI 2024</span><span class="info-value">Q 8.5 millones</span></div>
+        <div class="info-row"><span class="info-label">Madurez digital actual</span><span class="info-value">Nivel 2 / 5 (Explorador)</span></div>
+        <div class="info-row"><span class="info-label">Objetivo de madurez</span><span class="info-value">Nivel 3 (Formalizador)</span></div>
+      </div>
+    </div>
+
+    <!-- Crisis -->
+    <div id="crisis" class="crisis-box reveal">
+      <h3>⚠️ Contexto de Crisis: CreditFlow Pro</h3>
+      <p style="font-size:.9rem;color:var(--text);line-height:1.7;margin-bottom:1.25rem">En enero 2025, BANCRE implementó <strong>CreditFlow Pro</strong>, una plataforma para digitalizar el ciclo completo de la tarjeta de crédito (solicitud → aprobación → entrega). Tras 3 meses de operación, los resultados revelan una crisis operativa grave derivada de brechas digitales en el personal.</p>
+      <div class="impact-grid">
+        <div class="impact-card bad"><div class="impact-val red">34%</div><div class="impact-label">Tasa de error en ingreso de datos (meta: &lt; 3%)</div></div>
+        <div class="impact-card bad"><div class="impact-val red">14 días</div><div class="impact-label">Tiempo de procesamiento (meta: 5 días hábiles)</div></div>
+        <div class="impact-card bad"><div class="impact-val red">41%</div><div class="impact-label">Adopción de la plataforma (meta: 95%)</div></div>
+        <div class="impact-card bad"><div class="impact-val red">NPS 18</div><div class="impact-label">Satisfacción del cliente (meta: NPS &gt; 50)</div></div>
+        <div class="impact-card bad"><div class="impact-val red">Q 2.4M</div><div class="impact-label">Pérdida trimestral por tarjetas no colocadas</div></div>
+        <div class="impact-card bad"><div class="impact-val red">19%</div><div class="impact-label">Rotación operativa subió (era 8%)</div></div>
+      </div>
+    </div>
+
+    <!-- Objetivos -->
+    <div id="objetivos" class="reveal">
+      <h3 style="font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--navy);margin:2.5rem 0 1rem">Objetivos Estratégicos — Junta Directiva (12 Meses)</h3>
+      <table class="obj-table">
+        <thead><tr><th>Cód.</th><th>Objetivo</th><th>KPI</th><th>Meta</th><th>Prioridad</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge badge-blue">OE-1</span></td><td>Incrementar colocación de tarjetas de crédito</td><td>Tarjetas nuevas activas / mes</td><td>3,500 tarjetas/mes</td><td><span class="badge badge-red">Crítica</span></td></tr>
+          <tr><td><span class="badge badge-blue">OE-2</span></td><td>Aumentar la transaccionalidad de tarjetas</td><td>Transacciones / tarjeta / mes</td><td>7.5 transacciones promedio</td><td><span class="badge badge-red">Crítica</span></td></tr>
+          <tr><td><span class="badge badge-blue">OE-3</span></td><td>Reducir tiempo de ciclo del proceso</td><td>Días hábiles solicitud a entrega</td><td>5 días hábiles</td><td><span class="badge badge-red">Crítica</span></td></tr>
+          <tr><td><span class="badge badge-blue">OE-4</span></td><td>Elevar competencias digitales del personal</td><td>Promedio DigComp 3.0</td><td>De 1.68 → 3.5 promedio</td><td><span class="badge badge-red">Crítica</span></td></tr>
+          <tr><td><span class="badge badge-blue">OE-5</span></td><td>Mejorar experiencia del cliente</td><td>NPS proceso tarjeta</td><td>NPS ≥ 55</td><td><span class="badge badge-gold">Alta</span></td></tr>
+          <tr><td><span class="badge badge-blue">OE-6</span></td><td>Reducir errores y tickets de soporte TI</td><td>Tickets/día y tasa de error</td><td>&lt; 8 tickets/día; errores &lt; 4%</td><td><span class="badge badge-gold">Alta</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- FODA -->
+    <div id="foda" style="margin-top:3rem">
+      <h3 style="font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--navy);margin-bottom:1.25rem">Análisis FODA</h3>
+      <div class="foda-grid reveal">
+        <div class="foda-card foda-f"><h4>💪 Fortalezas</h4><ul><li>10 años de experiencia y red de 38 agencias</li><li>Plataforma CreditFlow Pro instalada (Q 8.5M)</li><li>180,000 cuentahabientes activos</li><li>Liderazgo comprometido con transformación</li><li>Regulación SIB cumplida</li></ul></div>
+        <div class="foda-card foda-d"><h4>⚠️ Debilidades</h4><ul><li>Brechas severas en competencias digitales (prom. 1.68/5)</li><li>Resistencia cultural al cambio tecnológico</li><li>Ausencia de plan de capacitación estructurado</li><li>Alta rotación operativa (19%)</li><li>Soporte TI desbordado (47 tickets/día)</li></ul></div>
+        <div class="foda-card foda-o"><h4>🚀 Oportunidades</h4><ul><li>Crecimiento mercado tarjetas Guatemala (+18% 2025)</li><li>Plataformas e-learning accesibles y de bajo costo</li><li>Ecosistema fintech colaborativo</li><li>Bancarización digital millennials y Gen Z</li></ul></div>
+        <div class="foda-card foda-a"><h4>🛡️ Amenazas</h4><ul><li>Banrural y Banco Industrial con programas digitales avanzados</li><li>Exigencias de ciberseguridad SIB en aumento</li><li>Fintechs disrumpiendo el segmento de crédito</li><li>Pérdida de talento formado hacia la competencia</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     SECCIÓN II — DIAGNÓSTICO
+══════════════════════════════════════════════ -->
+<section id="diagnostico">
+  <div class="container">
+    <div class="section-tag">Sección II</div>
+    <div class="gold-line"></div>
+    <h2 class="section-title light">Diagnóstico de Competencias Digitales</h2>
+    <p class="section-lead light">Evaluación basada en el marco DigComp 3.0 (Comisión Europea, 2022), aplicada a 10 colaboradores de la Gerencia de Operaciones mediante pruebas, observación directa y entrevistas.</p>
+
+    <!-- DigComp 5 areas -->
+    <div id="radar-general">
+      <h3 style="font-family:'DM Serif Display',serif;color:#fff;font-size:1.3rem;margin-bottom:1.25rem">Las 5 Áreas DigComp 3.0 — Promedios del Equipo</h3>
+      <div class="digcomp-areas reveal">
+        <div class="area-card"><div class="area-icon">🔍</div><div class="area-name">Alfabetización Informacional</div><div class="area-avg crit">1.7</div><div class="area-bar"><div class="area-bar-fill" style="width:34%"></div></div></div>
+        <div class="area-card"><div class="area-icon">💬</div><div class="area-name">Comunicación y Colaboración</div><div class="area-avg warn2">2.0</div><div class="area-bar"><div class="area-bar-fill" style="width:40%"></div></div></div>
+        <div class="area-card"><div class="area-icon">✏️</div><div class="area-name">Creación de Contenido Digital</div><div class="area-avg crit">1.4</div><div class="area-bar"><div class="area-bar-fill" style="width:28%"></div></div></div>
+        <div class="area-card"><div class="area-icon">🔒</div><div class="area-name">Seguridad Digital</div><div class="area-avg crit">1.5</div><div class="area-bar"><div class="area-bar-fill" style="width:30%"></div></div></div>
+        <div class="area-card"><div class="area-icon">⚙️</div><div class="area-name">Resolución de Problemas</div><div class="area-avg crit">1.8</div><div class="area-bar"><div class="area-bar-fill" style="width:36%"></div></div></div>
+      </div>
+    </div>
+
+    <!-- Radar SVG general -->
+    <div class="radar-container reveal">
+      <div class="radar-svg-wrap">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#1A3F7A" stop-opacity=".15"/>
+              <stop offset="100%" stop-color="#0A1628" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="200" cy="200" r="180" fill="url(#bgGrad)"/>
+          <!-- Grid rings -->
+          <g opacity=".25">
+            <polygon points="200,164 230,182 230,218 200,236 170,218 170,182" fill="none" stroke="#4A9CC8" stroke-width="1"/>
+            <polygon points="200,128 260,164 260,236 200,272 140,236 140,164" fill="none" stroke="#4A9CC8" stroke-width="1"/>
+            <polygon points="200,92 290,146 290,254 200,308 110,254 110,146" fill="none" stroke="#4A9CC8" stroke-width="1"/>
+            <polygon points="200,56 320,128 320,272 200,344 80,272 80,128" fill="none" stroke="#4A9CC8" stroke-width="1"/>
+            <polygon points="200,20 350,110 350,290 200,380 50,290 50,110" fill="none" stroke="#4A9CC8" stroke-width="1"/>
+          </g>
+          <!-- Spokes -->
+          <g opacity=".2" stroke="#4A9CC8" stroke-width="1">
+            <line x1="200" y1="200" x2="200" y2="20"/>
+            <line x1="200" y1="200" x2="350" y2="110"/>
+            <line x1="200" y1="200" x2="350" y2="290"/>
+            <line x1="200" y1="200" x2="200" y2="380"/>
+            <line x1="200" y1="200" x2="50" y2="290"/>
+            <line x1="200" y1="200" x2="50" y2="110"/>
+          </g>
+          <!-- Level labels -->
+          <g font-family="monospace" font-size="11" fill="rgba(255,255,255,0.35)" text-anchor="middle">
+            <text x="206" y="165">1</text>
+            <text x="206" y="129">2</text>
+            <text x="206" y="93">3</text>
+            <text x="206" y="57">4</text>
+            <text x="206" y="21">5</text>
+          </g>
+          <!-- Required polygon: [3.2, 3.1, 2.4, 3.1, 3.1] mapped to 5-level = ring 3~4 -->
+          <!-- Using actual pixel coordinates: center=200,200; ring-n at distance n*36 from center -->
+          <!-- n=1→36, n=2→72, n=3→108, n=4→144, n=5→180 -->
+          <!-- Angles (top, top-right, bot-right, bottom, bot-left, top-left) -->
+          <!-- For pentagon: 5 axes at top=270°, 270+72=342°, 342+72=54°, 54+72=126°, 126+72=198° -->
+          <!-- area1(Alfab)=top: 3.2→d=115.2 → y=200-115.2=84.8, x=200 -->
+          <!-- area2(ComCol)=TR: 3.1→d=111.6 → x=200+111.6*cos(-18°)=200+106.1=306.1, y=200-111.6*sin(-18°)=200+34.5=234.5 -->
+          <!-- area3(Crea)=BR: 2.4→d=86.4 → x=200+86.4*cos(54°)=200+50.8=250.8, y=200+86.4*sin(54°)=200+69.9=269.9 -->
+          <!-- area4(Seg)=BL: 3.1→d=111.6 → x=200-111.6*cos(54°)=200-65.6=134.4, y=200+111.6*sin(54°)=200+90.3=290.3 -->
+          <!-- area5(Resol)=TL: 3.1→d=111.6 → x=200-111.6*cos(-18°)=200-106.1=93.9, y=200-111.6*sin(-18°)=200+34.5=234.5 -->
+          <polygon points="200,84.8 306.1,234.5 250.8,269.9 134.4,290.3 93.9,234.5"
+            fill="#1F5C99" fill-opacity=".25" stroke="#2E8BC0" stroke-width="2.5" stroke-dasharray="6,4"/>
+          <!-- Actual polygon: [1.7, 2.0, 1.4, 1.5, 1.8] -->
+          <!-- area1: 1.7→d=61.2 → y=200-61.2=138.8 -->
+          <!-- area2: 2.0→d=72 → x=200+72*0.951=268.5, y=200+72*0.309=222.2 -->
+          <!-- area3: 1.4→d=50.4 → x=200+50.4*0.588=229.6, y=200+50.4*0.809=240.8 -->
+          <!-- area4: 1.5→d=54 → x=200-54*0.588=168.2, y=200+54*0.809=243.7 -->
+          <!-- area5: 1.8→d=64.8 → x=200-64.8*0.951=138.4, y=200+64.8*0.309=220.0 -->
+          <polygon points="200,138.8 268.5,222.2 229.6,240.8 168.2,243.7 138.4,220.0"
+            fill="#E8621A" fill-opacity=".55" stroke="#E8621A" stroke-width="2.5"/>
+          <!-- Dots actual -->
+          <g fill="#E8621A" stroke="white" stroke-width="1.5">
+            <circle cx="200" cy="138.8" r="5"/>
+            <circle cx="268.5" cy="222.2" r="5"/>
+            <circle cx="229.6" cy="240.8" r="5"/>
+            <circle cx="168.2" cy="243.7" r="5"/>
+            <circle cx="138.4" cy="220.0" r="5"/>
+          </g>
+          <!-- Dots required -->
+          <g fill="#1F5C99" stroke="white" stroke-width="1.5">
+            <polygon points="200,81 204,88 196,88" fill="#1F5C99" stroke="white" stroke-width="1"/>
+            <circle cx="306.1" cy="234.5" r="5"/>
+            <circle cx="250.8" cy="269.9" r="5"/>
+            <circle cx="134.4" cy="290.3" r="5"/>
+            <circle cx="93.9" cy="234.5" r="5"/>
+          </g>
+          <!-- Axis labels -->
+          <g font-family="DM Sans, sans-serif" font-size="12" fill="rgba(255,255,255,0.85)" text-anchor="middle" font-weight="600">
+            <text x="200" y="12">Alfabetización</text>
+            <text x="200" y="26">Informacional</text>
+            <text x="358" y="226">Comunicación</text>
+            <text x="358" y="240">y Colaboración</text>
+            <text x="280" y="298">Creación</text>
+            <text x="280" y="312">Contenido</text>
+            <text x="118" y="318">Seguridad</text>
+            <text x="118" y="332">Digital</text>
+            <text x="48" y="226">Resolución</text>
+            <text x="48" y="240">Problemas</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="radar-legend">
+        <h4>Diagnóstico General BANCRE, S.A.</h4>
+        <div class="legend-row"><div class="legend-dot actual"></div> Nivel actual promedio del equipo</div>
+        <div class="legend-row"><div class="legend-dot req"></div> Nivel requerido por cargo</div>
+        <p style="font-size:.78rem;color:rgba(255,255,255,.45);margin:.75rem 0 1.25rem;line-height:1.6">El área naranja debe alcanzar el área azul. La brecha visible representa la urgencia del plan de formación.</p>
+
+        <div style="margin-bottom:.5rem;font-size:.75rem;color:rgba(255,255,255,.5);letter-spacing:.08em;text-transform:uppercase">Brechas por área</div>
+
+        <div class="gap-item"><div class="gap-label">Seguridad Digital</div><div class="gap-bar-wrap"><div class="gap-bar-bg"><div class="gap-bar-fill" style="width:30%;background:#F87171"></div></div><span class="gap-num">-1.6</span></div></div>
+        <div class="gap-item"><div class="gap-label">Alfabetización Informacional</div><div class="gap-bar-wrap"><div class="gap-bar-bg"><div class="gap-bar-fill" style="width:34%;background:#F87171"></div></div><span class="gap-num">-1.5</span></div></div>
+        <div class="gap-item"><div class="gap-label">Resolución de Problemas</div><div class="gap-bar-wrap"><div class="gap-bar-bg"><div class="gap-bar-fill" style="width:36%;background:#FCD34D"></div></div><span class="gap-num">-1.3</span></div></div>
+        <div class="gap-item"><div class="gap-label">Comunicación y Colaboración</div><div class="gap-bar-wrap"><div class="gap-bar-bg"><div class="gap-bar-fill" style="width:40%;background:#FCD34D"></div></div><span class="gap-num">-1.1</span></div></div>
+        <div class="gap-item"><div class="gap-label">Creación de Contenido Digital</div><div class="gap-bar-wrap"><div class="gap-bar-bg"><div class="gap-bar-fill" style="width:28%;background:#F87171"></div></div><span class="gap-num">-1.0</span></div></div>
+
+        <div style="margin-top:1.25rem;background:rgba(192,57,43,.15);border:1px solid rgba(192,57,43,.3);border-radius:8px;padding:.85rem">
+          <div style="font-family:'Space Mono',monospace;font-size:.7rem;color:#F87171;letter-spacing:.08em;margin-bottom:.3rem">BRECHA GLOBAL</div>
+          <div style="font-size:1.5rem;font-family:'Space Mono',monospace;font-weight:700;color:#F87171">−1.30 puntos</div>
+          <div style="font-size:.75rem;color:rgba(255,255,255,.4);margin-top:.2rem">Promedio 1.68 → Requerido 2.98</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collaborators -->
+    <div id="colaboradores" style="margin-top:3rem">
+      <h3 style="font-family:'DM Serif Display',serif;color:#fff;font-size:1.4rem;margin-bottom:1.5rem">Perfiles de 10 Colaboradores Evaluados</h3>
+      <div class="collab-grid">
+        <!-- Each card: name, role, dept, score, 5 mini-bars -->
+        <div class="collab-card reveal">
+          <div class="collab-header"><div class="collab-avatar">MJ</div><div class="collab-info"><div class="collab-name">María José Rodríguez</div><div class="collab-role">Agente de SAC Senior · 34 años</div><div class="collab-dept">Servicio al Cliente</div></div><span class="score-pill score-crit">1.4</span></div>
+          <div class="mini-bars">
+            <div class="mini-bar-row"><span class="mini-bar-label">AI</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:20%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">1/3</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">CC</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:40%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">2/3</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">CD</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:20%"></div><div class="mini-bar-req" style="left:40%"></div></div><span class="mini-score">1/2</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">SD</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:20%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">1/3</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">RP</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:40%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">2/3</span></div>
+          </div>
+        </div>
+        <div class="collab-card reveal">
+          <div class="collab-header"><div class="collab-avatar">CA</div><div class="collab-info"><div class="collab-name">Carlos Ajú Tistoj</div><div class="collab-role">Auxiliar de Logística · 28 años</div><div class="collab-dept">Logística y Distribución</div></div><span class="score-pill score-crit">1.2</span></div>
+          <div class="mini-bars">
+            <div class="mini-bar-row"><span class="mini-bar-label">AI</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:40%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">2/3</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">CC</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:20%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">1/3</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">CD</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:20%"></div><div class="mini-bar-req" style="left:40%"></div></div><span class="mini-score">1/2</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">SD</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:20%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">1/3</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">RP</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:20%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">1/3</span></div>
+          </div>
+        </div>
+        <div class="collab-card reveal">
+          <div class="collab-header"><div class="collab-avatar">AM</div><div class="collab-info"><div class="collab-name">Ana Lucía Morales</div><div class="collab-role">Coordinadora Back Office · 42 años</div><div class="collab-dept">Back Office / Operaciones</div></div><span class="score-pill score-med">2.2</span></div>
+          <div class="mini-bars">
+            <div class="mini-bar-row"><span class="mini-bar-label">AI</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:40%"></div><div class="mini-bar-req" style="left:80%"></div></div><span class="mini-score">2/4</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">CC</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:60%"></div><div class="mini-bar-req" style="left:80%"></div></div><span class="mini-score">3/4</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">CD</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:40%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">2/3</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">SD</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:40%"></div><div class="mini-bar-req" style="left:80%"></div></div><span class="mini-score">2/4</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">RP</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:40%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">2/3</span></div>
+          </div>
+        </div>
+        <div class="collab-card reveal">
+          <div class="collab-header"><div class="collab-avatar">JC</div><div class="collab-info"><div class="collab-name">Javier Cifuentes López</div><div class="collab-role">Asistente Control Calidad · 31 años</div><div class="collab-dept">Control de Calidad</div></div><span class="score-pill score-med">2.0</span></div>
+          <div class="mini-bars">
+            <div class="mini-bar-row"><span class="mini-bar-label">AI</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:40%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">2/3</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">CC</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:40%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">2/3</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">CD</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:40%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">2/3</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">SD</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:40%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">2/3</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">RP</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:40%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">2/3</span></div>
+          </div>
+        </div>
+        <div class="collab-card reveal">
+          <div class="collab-header"><div class="collab-avatar">WE</div><div class="collab-info"><div class="collab-name">Wendy Estrada Godoy</div><div class="collab-role">Asistente de SAC · 26 años</div><div class="collab-dept">Servicio al Cliente</div></div><span class="score-pill score-crit">1.0</span></div>
+          <div class="mini-bars">
+            <div class="mini-bar-row"><span class="mini-bar-label">AI</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:20%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">1/3</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">CC</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:20%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">1/3</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">CD</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:20%"></div><div class="mini-bar-req" style="left:40%"></div></div><span class="mini-score">1/2</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">SD</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:20%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">1/3</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">RP</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:20%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">1/3</span></div>
+          </div>
+        </div>
+        <div class="collab-card reveal">
+          <div class="collab-header"><div class="collab-avatar">RG</div><div class="collab-info"><div class="collab-name">Roberto Gramajo Vásquez</div><div class="collab-role">Supervisor Logística · 47 años</div><div class="collab-dept">Logística y Distribución</div></div><span class="score-pill score-crit">1.6</span></div>
+          <div class="mini-bars">
+            <div class="mini-bar-row"><span class="mini-bar-label">AI</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:40%"></div><div class="mini-bar-req" style="left:80%"></div></div><span class="mini-score">2/4</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">CC</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:40%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">2/3</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">CD</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:20%"></div><div class="mini-bar-req" style="left:40%"></div></div><span class="mini-score">1/2</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">SD</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:20%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">1/3</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">RP</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:40%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">2/3</span></div>
+          </div>
+        </div>
+        <div class="collab-card reveal">
+          <div class="collab-header"><div class="collab-avatar">LB</div><div class="collab-info"><div class="collab-name">Luisa Barrios Chávez ⭐</div><div class="collab-role">Analista de Operaciones · 33 años</div><div class="collab-dept">Operaciones — Campeón Digital</div></div><span class="score-pill score-good">2.8</span></div>
+          <div class="mini-bars">
+            <div class="mini-bar-row"><span class="mini-bar-label">AI</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:60%"></div><div class="mini-bar-req" style="left:80%"></div></div><span class="mini-score">3/4</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">CC</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:60%"></div><div class="mini-bar-req" style="left:80%"></div></div><span class="mini-score">3/4</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">CD</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:40%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">2/3</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">SD</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:60%"></div><div class="mini-bar-req" style="left:80%"></div></div><span class="mini-score">3/4</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">RP</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:60%"></div><div class="mini-bar-req" style="left:80%"></div></div><span class="mini-score">3/4</span></div>
+          </div>
+        </div>
+        <div class="collab-card reveal">
+          <div class="collab-header"><div class="collab-avatar">PT</div><div class="collab-info"><div class="collab-name">Pedro Tuy Ajú</div><div class="collab-role">Mensajero / Repartidor · 38 años</div><div class="collab-dept">Logística y Distribución</div></div><span class="score-pill score-crit">1.0</span></div>
+          <div class="mini-bars">
+            <div class="mini-bar-row"><span class="mini-bar-label">AI</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:20%"></div><div class="mini-bar-req" style="left:40%"></div></div><span class="mini-score">1/2</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">CC</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:20%"></div><div class="mini-bar-req" style="left:40%"></div></div><span class="mini-score">1/2</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">CD</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:20%"></div><div class="mini-bar-req" style="left:20%"></div></div><span class="mini-score">1/1</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">SD</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:20%"></div><div class="mini-bar-req" style="left:40%"></div></div><span class="mini-score">1/2</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">RP</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:20%"></div><div class="mini-bar-req" style="left:40%"></div></div><span class="mini-score">1/2</span></div>
+          </div>
+        </div>
+        <div class="collab-card reveal">
+          <div class="collab-header"><div class="collab-avatar">KM</div><div class="collab-info"><div class="collab-name">Karen Méndez Ortiz</div><div class="collab-role">Agente de SAC Junior · 24 años</div><div class="collab-dept">Servicio al Cliente</div></div><span class="score-pill score-crit">1.2</span></div>
+          <div class="mini-bars">
+            <div class="mini-bar-row"><span class="mini-bar-label">AI</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:20%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">1/3</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">CC</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:40%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">2/3</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">CD</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:20%"></div><div class="mini-bar-req" style="left:40%"></div></div><span class="mini-score">1/2</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">SD</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:20%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">1/3</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">RP</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:20%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">1/3</span></div>
+          </div>
+        </div>
+        <div class="collab-card reveal">
+          <div class="collab-header"><div class="collab-avatar">FM</div><div class="collab-info"><div class="collab-name">Francisco Monroy Paz</div><div class="collab-role">Jefe de Back Office · 51 años</div><div class="collab-dept">Back Office / Operaciones</div></div><span class="score-pill score-med">2.4</span></div>
+          <div class="mini-bars">
+            <div class="mini-bar-row"><span class="mini-bar-label">AI</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:40%"></div><div class="mini-bar-req" style="left:80%"></div></div><span class="mini-score">2/4</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">CC</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:60%"></div><div class="mini-bar-req" style="left:80%"></div></div><span class="mini-score">3/4</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">CD</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:40%"></div><div class="mini-bar-req" style="left:60%"></div></div><span class="mini-score">2/3</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">SD</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:40%"></div><div class="mini-bar-req" style="left:80%"></div></div><span class="mini-score">2/4</span></div>
+            <div class="mini-bar-row"><span class="mini-bar-label">RP</span><div class="mini-bar-track"><div class="mini-bar-actual" style="width:60%"></div><div class="mini-bar-req" style="left:80%"></div></div><span class="mini-score">3/4</span></div>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:.75rem;color:rgba(255,255,255,.35);margin-top:1rem">AI = Alfab. Informacional · CC = Comunicación y Colaboración · CD = Creación de Contenido · SD = Seguridad Digital · RP = Resolución de Problemas · Formato: Actual / Requerido</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     SECCIÓN III — PLAN MAESTRO DE FORMACIÓN
+══════════════════════════════════════════════ -->
+<section id="plan">
+  <div class="container">
+    <div class="section-tag">Sección III</div>
+    <div class="gold-line"></div>
+    <h2 class="section-title">Plan Maestro de Formación</h2>
+    <p class="section-lead">Propuesta de intervención formativa con rutas de aprendizaje personalizadas, estrategia de negociación con proveedores y ROI demostrable desde el primer trimestre.</p>
+
+    <!-- Objections -->
+    <h3 style="font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--navy);margin-bottom:1.25rem">Manejo de Objeciones C-Suite</h3>
+    <div class="objection-cards reveal">
+      <div class="obj-card cost">
+        <div class="obj-icon">💰</div>
+        <div class="obj-title">Objeción de Costo</div>
+        <div class="obj-quote">"Licenciar Coursera o Udemy Business para todos es un gasto que no presupuestamos. ¿Por qué no usar tutoriales gratuitos de YouTube?"</div>
+        <div class="obj-answer"><strong>ROI demostrado:</strong> El costo del plan es Q 145,000/año. La pérdida mensual por inacción es Q 800,000. YouTube no ofrece seguimiento, certificación ni rutas estructuradas. Retorno estimado: <strong>847%</strong>.</div>
+      </div>
+      <div class="obj-card time">
+        <div class="obj-icon">⏱️</div>
+        <div class="obj-title">Objeción de Tiempo</div>
+        <div class="obj-quote">"Nuestros empleados están saturados. Si les quitamos 3 horas a la semana para estudiar, la operación se detiene."</div>
+        <div class="obj-answer"><strong>Microaprendizaje:</strong> Módulos de 30 min en pausa del almuerzo (lunes/miércoles/viernes). IBM reportó 40% menos tiempo de formación con microlearning y 25% mayor retención del conocimiento.</div>
+      </div>
+      <div class="obj-card resist">
+        <div class="obj-icon">🔄</div>
+        <div class="obj-title">Objeción de Resistencia</div>
+        <div class="obj-quote">"El personal más antiguo dice que 'siempre lo han hecho así' y no ven la necesidad de cambiar."</div>
+        <div class="obj-answer"><strong>Marco Kotter + Rogers:</strong> Campeones Digitales designados (Luisa Barrios), bono Q 500 por completar ruta en mes 3, sesiones 1:1 para personal senior, datos de crisis como argumento de urgencia.</div>
+      </div>
+    </div>
+
+    <!-- ROI banner -->
+    <div id="roi" class="roi-banner reveal">
+      <div class="roi-item"><div class="roi-val">Q 145K</div><div class="roi-lbl">Inversión plan año 1</div></div>
+      <div class="roi-arrow">→</div>
+      <div class="roi-item"><div class="roi-val">Q 7.2M</div><div class="roi-lbl">Incremento comisiones (escenario base)</div></div>
+      <div class="roi-arrow">→</div>
+      <div class="roi-item"><div class="roi-val">5,490%</div><div class="roi-lbl">ROI escenario base a 12 meses</div></div>
+    </div>
+
+    <!-- Learning paths -->
+    <div id="rutas">
+      <h3 style="font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--navy);margin-bottom:1.25rem">Rutas de Aprendizaje por Perfil de Brecha</h3>
+      <div class="profiles-grid reveal">
+        <div class="profile-track a">
+          <div class="profile-badge">PERFIL A — BRECHA CRÍTICA</div>
+          <p style="font-size:.82rem;font-weight:700;color:var(--danger);margin-top:.5rem">Wendy, Pedro, Karen, Carlos</p>
+          <p class="profile-who">Promedio &lt; 1.5 · Intervención intensiva</p>
+          <div class="course-list">
+            <div class="course-item"><span class="course-num">01</span><div class="course-body"><div class="course-name">Fundamentos de Informática y Herramientas de Oficina</div><div class="course-platform"><span class="platform-free">GRATIS</span> Google Actívate · 20h</div></div></div>
+            <div class="course-item"><span class="course-num">02</span><div class="course-body"><div class="course-name">Digital Skills for the Workplace</div><div class="course-platform"><span class="platform-free">GRATIS</span> edX – Microsoft · 16h</div></div></div>
+            <div class="course-item"><span class="course-num">03</span><div class="course-body"><div class="course-name">Introducción a la Ciberseguridad</div><div class="course-platform"><span class="platform-free">GRATIS</span> Cisco Networking Academy · 15h</div></div></div>
+            <div class="course-item"><span class="course-num">04</span><div class="course-body"><div class="course-name">CreditFlow Pro — Módulo Básico</div><div class="course-platform"><span class="platform-free">INTERNO</span> LMS BANCRE · 8h</div></div></div>
+            <div class="course-item"><span class="course-num">05</span><div class="course-body"><div class="course-name">Excel y Google Sheets — Básico</div><div class="course-platform">Udemy Business · ~Q 75</div></div></div>
+          </div>
+        </div>
+        <div class="profile-track b">
+          <div class="profile-badge">PERFIL B — BRECHA MODERADA</div>
+          <p style="font-size:.82rem;font-weight:700;color:var(--warn);margin-top:.5rem">María José, Roberto, Javier, Ana</p>
+          <p class="profile-who">Promedio 2.0–2.5 · Desarrollo técnico</p>
+          <div class="course-list">
+            <div class="course-item"><span class="course-num">01</span><div class="course-body"><div class="course-name">Digital Transformation for Banking Professionals</div><div class="course-platform">Coursera – U. of Michigan · ~Q 180</div></div></div>
+            <div class="course-item"><span class="course-num">02</span><div class="course-body"><div class="course-name">Seguridad de la Información — Sector Financiero</div><div class="course-platform">Udemy Business · ~Q 75 · 10h</div></div></div>
+            <div class="course-item"><span class="course-num">03</span><div class="course-body"><div class="course-name">Colaboración Digital y Herramientas en la Nube</div><div class="course-platform"><span class="platform-free">GRATIS</span> Google Actívate · 18h</div></div></div>
+            <div class="course-item"><span class="course-num">04</span><div class="course-body"><div class="course-name">Power BI para Analistas no Técnicos</div><div class="course-platform">edX – Microsoft · ~Q 160</div></div></div>
+            <div class="course-item"><span class="course-num">05</span><div class="course-body"><div class="course-name">CreditFlow Pro — Módulo Avanzado</div><div class="course-platform"><span class="platform-free">INTERNO</span> LMS BANCRE · 10h</div></div></div>
+          </div>
+        </div>
+        <div class="profile-track c">
+          <div class="profile-badge">PERFIL C — BRECHA LEVE</div>
+          <p style="font-size:.82rem;font-weight:700;color:var(--success);margin-top:.5rem">Luisa Barrios, Francisco Monroy</p>
+          <p class="profile-who">Promedio 2.6–3.5 · Liderazgo digital</p>
+          <div class="course-list">
+            <div class="course-item"><span class="course-num">01</span><div class="course-body"><div class="course-name">Leading Digital Transformation (Executive)</div><div class="course-platform">Coursera – IESE Business School · ~Q 420</div></div></div>
+            <div class="course-item"><span class="course-num">02</span><div class="course-body"><div class="course-name">Cybersecurity Fundamentals for Managers</div><div class="course-platform">edX – RITx · ~Q 240</div></div></div>
+            <div class="course-item"><span class="course-num">03</span><div class="course-body"><div class="course-name">Data Analytics for Business Decision-Making</div><div class="course-platform">Udacity – Nanodegree · ~Q 650</div></div></div>
+            <div class="course-item"><span class="course-num">04</span><div class="course-body"><div class="course-name">Facilitación de Equipos en Entornos Digitales</div><div class="course-platform">Udemy Business · ~Q 75</div></div></div>
+            <div class="course-item"><span class="course-num">05</span><div class="course-body"><div class="course-name">Gestión del Cambio Organizacional</div><div class="course-platform"><span class="platform-free">GRATIS</span> Coursera – ESSEC (auditoría)</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline cronograma -->
+    <div id="cronograma" style="margin-top:3rem">
+      <h3 style="font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--navy);margin-bottom:1.5rem">Cronograma de Implementación — 12 Meses</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem" class="reveal">
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-dot q1"></div><div class="tl-quarter q1">Q1 — Meses 1–3</div><div class="tl-title">Diagnóstico, Diseño y Lanzamiento Perfil A</div><div class="tl-body">100% del equipo evaluado. Negociación de licencias. Perfil A inicia módulos básicos. Designación de Campeones Digitales.</div><span class="tl-kpi">🎯 Adopción plataforma ≥ 60%</span></div>
+          <div class="tl-item"><div class="tl-dot q2"></div><div class="tl-quarter q2">Q2 — Meses 4–6</div><div class="tl-title">Lanzamiento Perfil B · Evaluación Intermedia</div><div class="tl-body">Perfil B activa rutas técnicas. Evaluación DigComp intermedia. 70% del equipo ≥ nivel 2.5. Tickets TI en reducción.</div><span class="tl-kpi">🎯 Ciclo tarjeta ≤ 8 días</span></div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-dot q3"></div><div class="tl-quarter q3">Q3 — Meses 7–9</div><div class="tl-title">Perfil C · Módulo Avanzado CreditFlow Pro</div><div class="tl-body">Liderazgo digital para Perfil C. Todos los perfiles en módulo avanzado de la plataforma. Promedio DigComp ≥ 3.0.</div><span class="tl-kpi">🎯 1,800 tarjetas nuevas/mes</span></div>
+          <div class="tl-item"><div class="tl-dot q4"></div><div class="tl-quarter q4">Q4 — Meses 10–12</div><div class="tl-title">Certificación Final · Revisión de KPIs</div><div class="tl-body">Evaluación final DigComp. Ceremonia de certificación. Decisión de renovación de licencias con proveedor. Presentación a Junta.</div><span class="tl-kpi">🎯 3,500 tarjetas/mes · NPS ≥ 55</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     SECCIÓN IV — POLÍTICAS
+══════════════════════════════════════════════ -->
+<section id="politicas">
+  <div class="container">
+    <div class="section-tag">Sección IV</div>
+    <div class="gold-line"></div>
+    <h2 class="section-title">Políticas y Cultura Digital</h2>
+    <p class="section-lead">Reglamento de Uso Responsable de Tecnología — 10 políticas que todo colaborador de BANCRE, S.A. debe observar para proteger la información del banco y sus clientes.</p>
+
+    <div class="policies-grid">
+      <div class="policy-card reveal"><div class="policy-num">01</div><div class="policy-content"><h4>Uso Ético de Inteligencia Artificial</h4><p>Prohibido ingresar datos de clientes en herramientas de IA pública (ChatGPT, Gemini). Solo herramientas aprobadas por TI. Uso en decisiones crediticias requiere aprobación de Gerencia de Riesgos.</p></div></div>
+      <div class="policy-card reveal"><div class="policy-num">02</div><div class="policy-content"><h4>Seguridad de Contraseñas y Accesos</h4><p>Mínimo 12 caracteres con mayúsculas, números y símbolos. Cambio cada 90 días. Prohibido compartir credenciales. MFA obligatorio para accesos remotos. Reporte inmediato de accesos sospechosos.</p></div></div>
+      <div class="policy-card reveal"><div class="policy-num">03</div><div class="policy-content"><h4>Colaboración y Comunicación en la Nube</h4><p>Comunicaciones oficiales solo por @bancre.com.gt y Microsoft Teams corporativo. Prohibido WhatsApp personal para datos operativos. Documentos en SharePoint oficial únicamente.</p></div></div>
+      <div class="policy-card reveal"><div class="policy-num">04</div><div class="policy-content"><h4>Derecho a la Desconexión Digital</h4><p>Reconocimiento del derecho a desconectarse fuera de horario laboral (L-V 07:30–18:00, S 08:00–13:00). Supervisores no pueden sancionar el ejercicio de este derecho.</p></div></div>
+      <div class="policy-card reveal"><div class="policy-num">05</div><div class="policy-content"><h4>Protección de Datos Personales</h4><p>Cumplimiento de Ley de Protección de Datos (Decreto 57-2008). Prohibida la extracción de bases de datos para uso personal. Principio de mínimo privilegio en todos los accesos.</p></div></div>
+      <div class="policy-card reveal"><div class="policy-num">06</div><div class="policy-content"><h4>Uso Aceptable de Recursos Tecnológicos</h4><p>Equipos de uso exclusivo laboral. Prohibido: software no autorizado, streaming personal durante jornada, transacciones personales desde equipos corporativos. Auditorías periódicas de TI.</p></div></div>
+      <div class="policy-card reveal"><div class="policy-num">07</div><div class="policy-content"><h4>Reporte de Incidentes de Seguridad</h4><p>Obligación de reportar en máximo 30 minutos: phishing, dispositivos perdidos, accesos no autorizados. Canal: seguridad.ti@bancre.com.gt · Ext. 7000 (24/7). No reportar es falta grave.</p></div></div>
+      <div class="policy-card reveal"><div class="policy-num">08</div><div class="policy-content"><h4>Formación Digital Continua y Obligatoria</h4><p>Mínimo 20 horas anuales de formación digital. Incumplimiento bloquea acceso a sistemas en evaluación anual. 30% del bono de productividad ligado a completar la ruta de formación.</p></div></div>
+      <div class="policy-card reveal"><div class="policy-num">09</div><div class="policy-content"><h4>Bioseguridad Digital y Salud Mental</h4><p>Descansos visuales cada 2 horas. Prohibido reuniones virtuales de más de 2h sin pausa. Acceso gratuito a BancreWell. Evaluaciones semestrales de bienestar digital por RRHH.</p></div></div>
+      <div class="policy-card reveal"><div class="policy-num">10</div><div class="policy-content"><h4>Integridad Digital y Propiedad Intelectual</h4><p>Prohibido software 'crackeado', material con derechos de autor y suplantación de identidad digital. Todo contenido creado en el ejercicio laboral es propiedad de BANCRE, S.A.</p></div></div>
+    </div>
+
+    <!-- ADKAR -->
+    <div id="adkar" style="margin-top:3.5rem">
+      <h3 style="font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--navy);margin-bottom:1.5rem">Estrategia de Gestión del Cambio — Marco ADKAR</h3>
+      <div class="adkar-row reveal">
+        <div class="adkar-step"><div class="adkar-letter">A</div><div class="adkar-name">Awareness</div><div class="adkar-desc">Conciencia sobre la urgencia: datos reales de la crisis compartidos con el equipo. Infografías en carteleras.</div></div>
+        <div class="adkar-step"><div class="adkar-letter">D</div><div class="adkar-name">Desire</div><div class="adkar-desc">Incentivos por adopción temprana. Bono Q 500 en mes 3. Reconocimiento público de Campeones Digitales.</div></div>
+        <div class="adkar-step"><div class="adkar-letter">K</div><div class="adkar-name">Knowledge</div><div class="adkar-desc">Plan Maestro de Formación con rutas DigComp 3.0 personalizadas por colaborador y nivel de brecha.</div></div>
+        <div class="adkar-step"><div class="adkar-letter">A</div><div class="adkar-name">Ability</div><div class="adkar-desc">Práctica guiada en CreditFlow Pro con Campeones Digitales. Sandbox sin riesgo para todos los perfiles.</div></div>
+        <div class="adkar-step"><div class="adkar-letter">R</div><div class="adkar-name">Reinforcement</div><div class="adkar-desc">Evaluaciones DigComp en mes 6 y 12. Reconocimiento en evaluación de desempeño anual de BANCRE.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     SECCIÓN V — CONCLUSIONES
+══════════════════════════════════════════════ -->
+<section id="conclusiones">
+  <div class="container">
+    <div class="section-tag">Sección V</div>
+    <div class="gold-line"></div>
+    <h2 class="section-title light">Conclusiones y Próximos Pasos</h2>
+    <p class="section-lead light">Hallazgos clave de la consultoría, hoja de ruta trimestral y recomendaciones estratégicas para la Junta Directiva.</p>
+
+    <div class="conclusions-grid reveal">
+      <div class="conclusion-item"><div class="conc-num">01</div><div class="conc-body"><h4>Brecha digital crítica y generalizada</h4><p>El 90% del equipo (9 de 10) está por debajo del nivel DigComp 3.0 requerido. El área más afectada es Seguridad Digital (brecha de 1.6 puntos).</p></div></div>
+      <div class="conclusion-item"><div class="conc-num">02</div><div class="conc-body"><h4>El costo de la inacción supera 50× la inversión</h4><p>La pérdida mensual (Q 800,000) multiplicada por 12 meses es >50 veces el costo del plan de formación propuesto (Q 145,000).</p></div></div>
+      <div class="conclusion-item"><div class="conc-num">03</div><div class="conc-body"><h4>Las objeciones C-Suite son superables</h4><p>Costo (ROI 847%), tiempo (microaprendizaje 30 min/sesión) y resistencia (incentivos + gestión ADKAR) tienen respuestas técnicas concretas.</p></div></div>
+      <div class="conclusion-item"><div class="conc-num">04</div><div class="conc-body"><h4>Nivel 3 de madurez digital es alcanzable en 12 meses</h4><p>De 'Explorador Digital' (Nivel 2) a 'Formalizador' (Nivel 3), con el plan de formación y gestión del cambio propuestos.</p></div></div>
+      <div class="conclusion-item"><div class="conc-num">05</div><div class="conc-body"><h4>Luisa Barrios: Campeón Digital natural</h4><p>Con puntaje DigComp 2.8/5 (máximo del grupo), es la candidata ideal para liderar la transferencia de conocimiento del equipo.</p></div></div>
+      <div class="conclusion-item"><div class="conc-num">06</div><div class="conc-body"><h4>La plataforma ya está: solo falta el talento</h4><p>CreditFlow Pro funciona. Los Q 8.5M de inversión tecnológica están subutilizados. La brecha no es tecnológica: es humana y formativa.</p></div></div>
+    </div>
+
+    <!-- Roadmap visual -->
+    <div id="roadmap" style="margin-top:3.5rem">
+      <h3 style="font-family:'DM Serif Display',serif;color:#fff;font-size:1.4rem;margin-bottom:2rem">Mapa de Ruta — 12 Meses</h3>
+      <div class="roadmap reveal">
+        <div class="rm-step"><div class="rm-dot">Q1</div><div class="rm-quarter">Meses 1–3</div><div class="rm-title">Fundamentos Digitales</div><div class="rm-kpi">Adopción ≥ 60%</div></div>
+        <div class="rm-step"><div class="rm-dot">Q2</div><div class="rm-quarter">Meses 4–6</div><div class="rm-title">Desarrollo Técnico</div><div class="rm-kpi">Ciclo ≤ 8 días</div></div>
+        <div class="rm-step"><div class="rm-dot">Q3</div><div class="rm-quarter">Meses 7–9</div><div class="rm-title">Competencia Intermedia</div><div class="rm-kpi">1,800 tarjetas/mes</div></div>
+        <div class="rm-step"><div class="rm-dot">Q4</div><div class="rm-quarter">Meses 10–12</div><div class="rm-title">Certificación y Consolidación</div><div class="rm-kpi">NPS ≥ 55 · 3,500 tarjetas</div></div>
+      </div>
+    </div>
+
+    <!-- Risk matrix -->
+    <div id="riesgos" style="margin-top:3rem">
+      <h3 style="font-family:'DM Serif Display',serif;color:#fff;font-size:1.4rem;margin-bottom:1.25rem">Matriz de Riesgos del Plan</h3>
+      <div class="risk-grid reveal">
+        <div class="risk-card high"><div class="risk-level">🔴 RIESGO ALTO</div><h4>Baja participación en formación</h4><p>Mitigación: programa de incentivos + seguimiento semanal de jefaturas + KPI de completitud obligatorio.</p></div>
+        <div class="risk-card high"><div class="risk-level">🔴 RIESGO ALTO</div><h4>Resistencia del personal senior</h4><p>Mitigación: sesiones 1:1 con Roberto Gramajo y Francisco Monroy, reencuadre positivo del cambio y reconocimiento de experiencia.</p></div>
+        <div class="risk-card med"><div class="risk-level">🟡 RIESGO MEDIO</div><h4>Recorte presupuestario</h4><p>Mitigación: mix de cursos gratuitos (Google, Cisco, edX) como alternativa inmediata mientras se demuestra ROI en mes 1.</p></div>
+        <div class="risk-card med"><div class="risk-level">🟡 RIESGO MEDIO</div><h4>Rotación de Campeones Digitales</h4><p>Mitigación: formar 2 suplentes desde el inicio (Javier Cifuentes como candidato secundario).</p></div>
+        <div class="risk-card low"><div class="risk-level">🟢 RIESGO BAJO</div><h4>Cambios regulatorios SIB</h4><p>Mitigación: monitoreo trimestral de circulares SIB y actualización modular del plan de formación.</p></div>
+        <div class="risk-card low"><div class="risk-level">🟢 RIESGO BAJO</div><h4>Obsolescencia tecnológica CreditFlow Pro</h4><p>Mitigación: cláusula de actualización en contrato con proveedor de la plataforma. Revisión anual de funcionalidades.</p></div>
+      </div>
+    </div>
+
+    <!-- Recomendaciones -->
+    <div id="recomendaciones" style="margin-top:3rem">
+      <h3 style="font-family:'DM Serif Display',serif;color:#fff;font-size:1.4rem;margin-bottom:1.5rem">Recomendaciones Finales a la Junta Directiva</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem" class="reveal">
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1.5rem;display:flex;gap:1rem"><div style="font-family:'Space Mono',monospace;font-size:1.2rem;color:var(--gold-lt);flex-shrink:0">R1</div><div><div style="color:#fff;font-weight:700;margin-bottom:.4rem">Aprobar presupuesto inmediatamente</div><div style="font-size:.83rem;color:rgba(255,255,255,.5)">Q 145,000 año 1 = menos del 0.003% de ingresos proyectados. Cada mes de demora cuesta Q 800,000 en ingresos no generados.</div></div></div>
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1.5rem;display:flex;gap:1rem"><div style="font-family:'Space Mono',monospace;font-size:1.2rem;color:var(--gold-lt);flex-shrink:0">R2</div><div><div style="color:#fff;font-weight:700;margin-bottom:.4rem">Designar Chief Digital Officer</div><div style="font-size:.83rem;color:rgba(255,255,255,.5)">Un CDO con autoridad transversal elimina los silos organizacionales que frenan la adopción tecnológica.</div></div></div>
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1.5rem;display:flex;gap:1rem"><div style="font-family:'Space Mono',monospace;font-size:1.2rem;color:var(--gold-lt);flex-shrink:0">R3</div><div><div style="color:#fff;font-weight:700;margin-bottom:.4rem">Institucionalizar DigComp 3.0</div><div style="font-size:.83rem;color:rgba(255,255,255,.5)">Incorporar la evaluación anual de competencias digitales al proceso de evaluación de desempeño de todos los colaboradores.</div></div></div>
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1.5rem;display:flex;gap:1rem"><div style="font-family:'Space Mono',monospace;font-size:1.2rem;color:var(--gold-lt);flex-shrink:0">R4</div><div><div style="color:#fff;font-weight:700;margin-bottom:.4rem">Activar sandbox de CreditFlow Pro</div><div style="font-size:.83rem;color:rgba(255,255,255,.5)">Entorno de prueba para que todos los colaboradores practiquen sin riesgo de afectar datos reales de clientes.</div></div></div>
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1.5rem;display:flex;gap:1rem"><div style="font-family:'Space Mono',monospace;font-size:1.2rem;color:var(--gold-lt);flex-shrink:0">R5</div><div><div style="color:#fff;font-weight:700;margin-bottom:.4rem">Expandir a otras gerencias en año 2</div><div style="font-size:.83rem;color:rgba(255,255,255,.5)">Usar los materiales y aprendizajes de este piloto para replicar el programa en Gerencias Comercial, Riesgos y Cumplimiento.</div></div></div>
+        <div style="background:rgba(201,149,42,.08);border:1px solid rgba(201,149,42,.25);border-radius:12px;padding:1.5rem;display:flex;gap:1rem"><div style="font-family:'Space Mono',monospace;font-size:1.2rem;color:var(--gold-lt);flex-shrink:0">★</div><div><div style="color:var(--gold-lt);font-weight:700;margin-bottom:.4rem">Meta final: BANCRE 2027</div><div style="font-size:.83rem;color:rgba(255,255,255,.5)">Alcanzar nivel 5 de madurez digital (Digital Native) posicionando a BANCRE como referente de innovación bancaria en Guatemala.</div></div></div>
+      </div>
+    </div>
+
+    <!-- Declaration -->
+    <div class="declaration reveal">
+      <p>"BANCRE, S.A. tiene todos los activos necesarios para consolidarse como un banco competitivo y digitalmente avanzado en el mercado guatemalteco. El único factor limitante — las competencias digitales del personal operativo — es tratable, medible y superable en 12 meses. El futuro de BANCRE no está en disputar con los grandes cuántos recursos tienen, sino en la velocidad y agilidad con que su gente adopta el cambio. Ese es el verdadero diferenciador competitivo."</p>
+      <div class="declaration-sig">— Informe de Consultoría · BANCRE, S.A. · Marzo 2025 · Versión 1.0 Confidencial</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">BANCRE, S.A.</div>
+      <p class="footer-desc">Consultoría de Transformación Digital — Diagnóstico de Competencias Digitales y Plan Maestro de Formación. Simulación académica para la Maestría en Transformación Digital.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Sección I</h5>
+      <a href="#perfil">Ficha Institucional</a>
+      <a href="#crisis">Contexto de Crisis</a>
+      <a href="#objetivos">Objetivos Estratégicos</a>
+      <a href="#foda">Análisis FODA</a>
+    </div>
+    <div class="footer-col">
+      <h5>Sección II–III</h5>
+      <a href="#diagnostico">Diagnóstico DigComp 3.0</a>
+      <a href="#colaboradores">10 Colaboradores</a>
+      <a href="#plan">Plan de Formación</a>
+      <a href="#rutas">Rutas de Aprendizaje</a>
+    </div>
+    <div class="footer-col">
+      <h5>Sección IV–V</h5>
+      <a href="#politicas">10 Políticas Digitales</a>
+      <a href="#adkar">Gestión del Cambio</a>
+      <a href="#conclusiones">Conclusiones</a>
+      <a href="#roadmap">Mapa de Ruta</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 BANCRE, S.A. — Documento confidencial de simulación académica</span>
+    <span class="conf"><span class="conf-dot"></span> Maestría Transformación Digital · Versión 1.0 · Marzo 2025</span>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════ -->
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link:not(.nav-cta)');
+  const sectionMap = { perfil:'#perfil', diagnostico:'#diagnostico', plan:'#plan', politicas:'#politicas', conclusiones:'#conclusiones' };
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+    navLinks.forEach(l => {
+      l.classList.remove('active');
+      if (l.getAttribute('href') === '#' + current) l.classList.add('active');
+    });
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Floating financial symbols
+  const symbols = ['$', 'Q', '%', '₿', '€', '↑', '↓', '★', '◆', '#', '+', '×'];
+  const container = document.getElementById('floatSymbols');
+  for (let i = 0; i < 20; i++) {
+    const el = document.createElement('span');
+    el.className = 'fsym';
+    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    const left = Math.random() * 100;
+    const dur  = 8 + Math.random() * 16;
+    const delay = Math.random() * 12;
+    const rot  = (Math.random() - 0.5) * 40;
+    el.style.cssText = `left:${left}%;bottom:${Math.random()*80}%;animation-duration:${dur}s;animation-delay:-${delay}s;--r:${rot}deg;font-size:${2+Math.random()*5}rem`;
+    container.appendChild(el);
+  }
+
+  // Ticker tape
+  const tItems = [
+    {label:'Tarjetas Activas', val:'1,890', change:'-58%', up:false},
+    {label:'NPS Proceso', val:'18 pts', change:'-64%', up:false},
+    {label:'DigComp Promedio', val:'1.68/5', change:'-53%', up:false},
+    {label:'ROI Plan Formación', val:'847%', change:'+847%', up:true},
+    {label:'Adopción CreditFlow Pro', val:'41%', change:'-57%', up:false},
+    {label:'Tickets TI/día', val:'47', change:'+380%', up:false},
+    {label:'Tiempo Ciclo Tarjeta', val:'14 días', change:'+180%', up:false},
+    {label:'Meta Tarjetas/Mes', val:'3,500', change:'Objetivo Q4', up:true},
+    {label:'Meta NPS', val:'≥ 55', change:'Objetivo Q4', up:true},
+    {label:'Inversión TI', val:'Q 8.5M', change:'Subutilizada', up:false},
+  ];
+  const html = [...tItems,...tItems].map(t =>
+    `<div class="ticker-item"><span>${t.label}</span><strong>${t.val}</strong><span class="${t.up?'ticker-up':'ticker-down'}">${t.change}</span></div>`
+  ).join('');
+  document.getElementById('ticker').innerHTML = html;
+
+  // Animate area bars on scroll
+  const areaBars = document.querySelectorAll('.area-bar-fill');
+  const barsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.width = e.target.style.width; // trigger
+      }
+    });
+  }, { threshold: 0.5 });
+  areaBars.forEach(b => barsObserver.observe(b));
+</script>
+</body>
+</html>
